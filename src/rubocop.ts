@@ -100,6 +100,8 @@ function getCommandArguments(fileName: string): string[] {
       vscode.window.showWarningMessage(
         `${extensionConfig.configFilePath} file does not exist. Rubocop will run with default config`
       );
+    }else {
+      commandArguments.push('--config', extensionConfig.configFilePath);
     }
   }
   if(extensionConfig.disableEmptyFileCop) {
